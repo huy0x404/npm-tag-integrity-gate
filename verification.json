@@ -1,0 +1,59 @@
+{
+  "source_sha256": "6b5e3acee534bf80094aa275636281b02b7e0fbc7aeca8cd6e9efa6d88a9a69c",
+  "local": {
+    "direct_mode_tests_passed": 26,
+    "direct_mode_tests_failed": 0,
+    "test_command": "GENVM_VERSION=v0.6.0-rc19 python -m pytest -q",
+    "genvm_validation": "Contract loaded and executed by GenVM v0.6.0-rc19 in 26 Direct Mode tests",
+    "sdk_bundle": "v0.6.0-rc19",
+    "genlayer_test": "0.30.2",
+    "genlayer_py": "0.19.2",
+    "python": "3.12.10"
+  },
+  "live_npm_replay": {
+    "command": "GENVM_VERSION=v0.6.0-rc19 python scripts/replay_npm.py",
+    "source": "https://registry.npmjs.org/is-number/latest and its canonical tarball over HTTPS",
+    "validators_agreed": true,
+    "receipts": [
+      {
+        "number": 1,
+        "previous_active_version": "",
+        "decision": {
+          "admitted": true,
+          "bytes_verified": true,
+          "engine": ">=0.12",
+          "node_major": 20,
+          "pkg": "is-number",
+          "reasons": [],
+          "selected": {
+            "integrity": "sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng==",
+            "shasum": "7535345b896734d5f80c4d06c50955527a14f12b",
+            "size": 3730,
+            "tarball": "https://registry.npmjs.org/is-number/-/is-number-7.0.0.tgz"
+          },
+          "tag": "latest",
+          "tag_version": "7.0.0",
+          "version": "7.0.0"
+        }
+      },
+      {
+        "number": 2,
+        "previous_active_version": "7.0.0",
+        "decision": {
+          "admitted": false,
+          "bytes_verified": false,
+          "engine": "",
+          "node_major": 20,
+          "pkg": "is-number",
+          "reasons": ["dist_tag_mismatch"],
+          "selected": {},
+          "tag": "latest",
+          "tag_version": "7.0.0",
+          "version": "7.1.0"
+        }
+      }
+    ],
+    "full_output": "evidence/replay_output.json"
+  },
+  "studio_dev_finalized_report": "not yet deployed; see evidence/local-verification.md"
+}
