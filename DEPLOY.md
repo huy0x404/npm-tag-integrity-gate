@@ -1,0 +1,37 @@
+# Studio deployment — constructor arguments
+
+The failed deployment used `{"args":["","",0]}`. Empty `package` and `tag` are rejected by the constructor on purpose:
+
+```
+ValueError: Use a canonical lowercase npm package name
+```
+
+Redeploy the same source with valid constructor arguments.
+
+## Constructor
+
+`__init__(package: str, tag: str, node_major: u256)`
+
+| Position | Field | Example | Rules |
+| --- | --- | --- | --- |
+| 0 | `package` | `"is-number"` | lowercase npm name; optional `@scope/name`; max 120 chars |
+| 1 | `tag` | `"latest"` | lowercase dist-tag, e.g. `latest`, `next`, `beta` |
+| 2 | `node_major` | `20` | integer from 1 to 99 |
+
+Valid deployment input (no trailing comma):
+
+```json
+{"args":["is-number","latest",20]}
+```
+
+If the Studio form requires strings for every argument, use `["is-number","latest","20"]`; the contract converts it with `int(node_major)`.
+
+## After deployment
+
+1. Wait for the deployment transaction to finalize with `FINALIZED` / `SUCCESS`.
+2. Call view `policy()` and confirm it returns `package`, `tag`, `node_major` and the owner address.
+3. Call write `evaluate("7.0.0")` — the owner wallet must send it. Expect `admitted: true`, `bytes_verified: true`.
+4. Call write `evaluate("7.1.0")` — expect `admitted: false`, `reasons: ["dist_tag_mismatch"]`, and `current()` unchanged.
+5. Send the deployment and evaluation transaction hashes back so they can be recorded in `evidence/local-verification.md`.
+
+The same flow works on Studio Dev (chain 61999). Each write spends a small amount of test GEN; use the faucet if the wallet has none.

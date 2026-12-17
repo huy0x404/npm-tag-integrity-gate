@@ -77,6 +77,10 @@ On macOS/Linux use `python3.12 -m venv .venv`, `source .venv/bin/activate` and t
 
 The replay downloads a real npm release's metadata and tarball over HTTPS, verifies its integrity, and feeds them through the same Direct Mode contract and captured validator. The first evaluation of `is-number` at `latest` admits the release and verifies its bytes; a second proposal for a not-yet-released newer version is recorded as `dist_tag_mismatch` and leaves the active pin unchanged. Output is written to `evidence/replay_output.json`.
 
+## Studio deployment
+
+See [DEPLOY.md](DEPLOY.md) for the exact constructor arguments (`package`, `tag`, `node_major`) and the two example `evaluate` calls. Do not deploy with empty arguments — the constructor rejects them.
+
 ## Layout
 
 - `contracts/npm_tag_integrity_gate.py` — the Intelligent Contract
