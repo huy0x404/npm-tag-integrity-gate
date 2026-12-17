@@ -1,10 +1,10 @@
 {
-  "source_sha256": "6b5e3acee534bf80094aa275636281b02b7e0fbc7aeca8cd6e9efa6d88a9a69c",
+  "source_sha256": "aac9e0c5c01461dd29928170f283b8ba6cb8777eafd0942c35bebe0f3f05200e",
   "local": {
-    "direct_mode_tests_passed": 26,
+    "direct_mode_tests_passed": 28,
     "direct_mode_tests_failed": 0,
     "test_command": "GENVM_VERSION=v0.6.0-rc19 python -m pytest -q",
-    "genvm_validation": "Contract loaded and executed by GenVM v0.6.0-rc19 in 26 Direct Mode tests",
+    "genvm_validation": "Contract loaded and executed by GenVM v0.6.0-rc19 in 28 Direct Mode tests",
     "sdk_bundle": "v0.6.0-rc19",
     "genlayer_test": "0.30.2",
     "genlayer_py": "0.19.2",

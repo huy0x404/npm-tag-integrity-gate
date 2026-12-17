@@ -1,12 +1,6 @@
 # Studio deployment — constructor arguments
 
-The failed deployment used `{"args":["","",0]}`. Empty `package` and `tag` are rejected by the constructor on purpose:
-
-```
-ValueError: Use a canonical lowercase npm package name
-```
-
-Redeploy the same source with valid constructor arguments.
+Earlier deployments with `{"args":["","",0]}` failed because the constructor rejected empty values. The current contract now treats empty/omitted arguments as "use the default policy" (`is-number`, `latest`, Node 20), so that input deploys successfully. Explicit values are still validated; use them when you want a different policy. Paste the **current** source from `contracts/npm_tag_integrity_gate.py` — the earlier transactions used an older source with a different `PACKAGE` regex.
 
 **How to read the explorer:** a deploy can be `FINALIZED` with `Consensus Result: Accepted` and still have `GenVM Result: ERROR` — that means validators agreed on an error, not that the contract was deployed. Only a `SUCCESS` GenVM result means the contract exists at the printed address. Decode the `calldata` in the Data tab to confirm the constructor arguments; `{"args":["","",0]}` decodes to `['', '', 0]` and is invalid.
 
@@ -30,13 +24,13 @@ Valid deployment input (no trailing comma):
 
 If the Studio form requires strings for every argument, use `["is-number","latest","20"]`; the contract converts it with `int(node_major)`.
 
-**If the deploy dialog asks for raw calldata instead of a JSON args field**, paste this exact base64 value (it encodes the three constructor arguments above):
+**If the deploy dialog asks for raw calldata instead of a JSON args field**, paste this exact base64 value (it encodes the three explicit arguments above):
 
 ```
 DgRhcmdzHUxpcy1udW1iZXI0bGF0ZXN0oQE=
 ```
 
-For comparison, the failing calldata `DgRhcmdzHQQEAQ==` decodes to `{'args': ['', '', 0]}` — empty package, empty tag, zero Node major. Keep the other deploy fields (`fee_value`, `salt_nonce`, `user_value`, `valid_until`) as they are; only replace the constructor payload.
+With the current contract, the old calldata `DgRhcmdzHQQEAQ==` (`{'args': ['', '', 0]}`) also deploys, but it selects the default policy instead of stating it explicitly. Prefer the explicit calldata above so the deployed policy is self-documenting. Keep the other deploy fields (`fee_value`, `salt_nonce`, `user_value`, `valid_until`) as they are; only replace the constructor payload.
 
 ## After deployment
 

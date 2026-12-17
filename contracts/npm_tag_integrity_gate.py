@@ -9,6 +9,9 @@ from genlayer.storage import TreeMap
 
 MAX_META = 350_000
 MAX_TARBALL = 2_097_152
+DEFAULT_PACKAGE = "is-number"
+DEFAULT_TAG = "latest"
+DEFAULT_NODE_MAJOR = 20
 PACKAGE = r"(?:@[a-z0-9][a-z0-9._-]{0,38}/)?[a-z0-9][a-z0-9._-]{0,100}"
 TAG = r"[a-z][a-z0-9._-]{0,31}"
 VERSION = r"(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2}"
@@ -218,7 +221,16 @@ class NpmTagIntegrityGate(gl.contract.Contract):
     attempts: u256
     evaluations: TreeMap[u256, str]
 
-    def __init__(self, package: str, tag: str, node_major: u256):
+    def __init__(self, package: str = DEFAULT_PACKAGE, tag: str = DEFAULT_TAG, node_major: u256 = DEFAULT_NODE_MAJOR):
+        # Empty/blank deployment arguments mean "use the documented defaults".
+        # This keeps the reviewed example policy deployable from a bare Studio
+        # form, while explicit values are still strictly validated.
+        if package == "":
+            package = DEFAULT_PACKAGE
+        if tag == "":
+            tag = DEFAULT_TAG
+        if int(node_major) == 0:
+            node_major = u256(DEFAULT_NODE_MAJOR)
         if len(package) > 120 or not re.fullmatch(PACKAGE, package):
             raise ValueError("Use a canonical lowercase npm package name")
         if not re.fullmatch(TAG, tag):

@@ -237,3 +237,31 @@ def test_deployment_policy_is_immutable(node):
     assert policy["package"] == "is-number" and policy["tag"] == "latest"
     assert policy["node_major"] == 20
     assert policy["owner"].lower() == "0x" + bytes(OWNER).hex()
+
+
+def test_empty_deploy_args_use_default_policy():
+    vm = VMContext()
+    vm.check_pickling = True
+    owner = create_address("npm-default-owner")
+    with vm.activate(), vm.prank(owner):
+        c = deploy_contract(SRC, vm, "", "", 0)
+        policy = json.loads(c.policy())
+        assert policy["package"] == "is-number" and policy["tag"] == "latest"
+        assert policy["node_major"] == 20
+        feed(vm, *fixture())
+        result = json.loads(c.evaluate("7.0.0"))["decision"]
+        assert result["admitted"] and result["bytes_verified"]
+        assert policy["owner"].lower() == "0x" + bytes(owner).hex()
+
+
+def test_no_deploy_args_use_default_policy():
+    vm = VMContext()
+    vm.check_pickling = True
+    owner = create_address("npm-noargs-owner")
+    with vm.activate(), vm.prank(owner):
+        c = deploy_contract(SRC, vm)
+        policy = json.loads(c.policy())
+        assert policy["package"] == "is-number" and policy["tag"] == "latest"
+        assert policy["node_major"] == 20
+        feed(vm, *fixture())
+        assert json.loads(c.evaluate("7.0.0"))["decision"]["admitted"] is True

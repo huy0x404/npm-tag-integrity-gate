@@ -6,11 +6,11 @@ Date: 17 December 2026. No wallet was used; all checks ran locally in GenLayer D
 
 - Python 3.12.10, `genlayer-test==0.30.2`, `genlayer-py==0.19.2`, `cloudpickle==3.1.3`
 - `GENVM_VERSION=v0.6.0-rc19` (the SDK bundle used by the reference genre of contracts)
-- Contract source SHA-256: `6b5e3acee534bf80094aa275636281b02b7e0fbc7aeca8cd6e9efa6d88a9a69c`
+- Contract source SHA-256: `aac9e0c5c01461dd29928170f283b8ba6cb8777eafd0942c35bebe0f3f05200e`
 
 ## Tests
 
-`python -m pytest -q` → **26 passed, 0 failed**.
+`python -m pytest -q` → **28 passed, 0 failed**.
 
 Coverage includes:
 
@@ -21,7 +21,8 @@ Coverage includes:
 - stable-version input validation and owner-only, monotone proposals;
 - upstream failures that revert atomically: wrong bytes, bad integrity, bad shasum, noncanonical URL, identity mismatch, duplicate JSON keys, oversized tarball;
 - validator equivalence: accepts irrelevant fields and key reordering, rejects changed admission flag, digest, size, engine, tampered bytes, or a false admission of a tag mismatch;
-- scoped npm package names and immutable deployment policy.
+- scoped npm package names and immutable deployment policy;
+- bare, empty (`""`, `""`, `0`) and omitted constructor arguments resolving to the documented default policy (`is-number`, `latest`, Node 20).
 
 The contract was loaded and executed by GenVM v0.6.0-rc19 during every test; no AST-level restriction was encountered.
 

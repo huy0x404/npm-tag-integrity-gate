@@ -17,7 +17,7 @@ A version becomes *active* only when every check passes and validators reproduce
 
 ## GenLayer consensus
 
-At deployment the owner fixes a canonical lowercase npm package name, one dist-tag, and a required Node.js major version. For a proposed stable `X.Y.Z` version:
+At deployment the owner fixes a canonical lowercase npm package name, one dist-tag, and a required Node.js major version. Empty or omitted constructor arguments resolve to the documented default policy (`is-number`, `latest`, Node 20); explicit values are strictly validated. For a proposed stable `X.Y.Z` version:
 
 1. **Leader observation.** The leader reads `https://registry.npmjs.org/<package>/<tag>` — npm's authoritative dist-tag resolution endpoint — using bounded JSON with duplicate-key rejection. It checks registry identity, tag alignment, deprecation, a deliberately limited engine-expression subset, and canonical tarball URL / digest formats. If the policy checks pass, it downloads the tarball once and computes SHA-512 (base64) and SHA-1 over the bytes.
 2. **Independent validation.** Each validator re-reads the same public endpoints, recomputes the entire canonical verdict (including negative reasons), and compares it with the leader's result. Nothing is taken from the leader's output except as a candidate. The equivalence function tolerates irrelevant registry fields and JSON key order, but rejects a changed admission flag, tag target, engine decision, digest, shasum, tarball URL, byte count, or reason list.
