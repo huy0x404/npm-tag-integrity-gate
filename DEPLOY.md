@@ -30,6 +30,14 @@ Valid deployment input (no trailing comma):
 
 If the Studio form requires strings for every argument, use `["is-number","latest","20"]`; the contract converts it with `int(node_major)`.
 
+**If the deploy dialog asks for raw calldata instead of a JSON args field**, paste this exact base64 value (it encodes the three constructor arguments above):
+
+```
+DgRhcmdzHUxpcy1udW1iZXI0bGF0ZXN0oQE=
+```
+
+For comparison, the failing calldata `DgRhcmdzHQQEAQ==` decodes to `{'args': ['', '', 0]}` — empty package, empty tag, zero Node major. Keep the other deploy fields (`fee_value`, `salt_nonce`, `user_value`, `valid_until`) as they are; only replace the constructor payload.
+
 ## After deployment
 
 1. Wait for the deployment transaction to finalize with `FINALIZED` / `SUCCESS`.
