@@ -8,6 +8,10 @@ ValueError: Use a canonical lowercase npm package name
 
 Redeploy the same source with valid constructor arguments.
 
+**How to read the explorer:** a deploy can be `FINALIZED` with `Consensus Result: Accepted` and still have `GenVM Result: ERROR` — that means validators agreed on an error, not that the contract was deployed. Only a `SUCCESS` GenVM result means the contract exists at the printed address. Decode the `calldata` in the Data tab to confirm the constructor arguments; `{"args":["","",0]}` decodes to `['', '', 0]` and is invalid.
+
+Paste the source from `contracts/npm_tag_integrity_gate.py` unchanged. An edited `PACKAGE` regex (for example `[a-z0-9.*-]`) is not the reviewed version.
+
 ## Constructor
 
 `__init__(package: str, tag: str, node_major: u256)`
